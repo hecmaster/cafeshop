@@ -1,0 +1,277 @@
+/* ==========================================================================
+   1. RESETS Y VARIABLES DE ESTILO (Temática Cafetería)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-primario: #4a2c11; /* Marrón café profundo */
+    --color-secundario: #d4a373; /* Caramelo cálido */
+    --color-oscuro: #1c1107;
+    --color-claro: #faf7f2; /* Fondo crema limpio */
+    --color-blanco: #ffffff;
+    --fuente-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --sombra-suave: 0 4px 15px rgba(0, 0, 0, 0.05);
+    --sombra-hover: 0 10px 25px rgba(74, 44, 17, 0.15);
+    --transicion: all 0.3s ease;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    background-color: var(--color-claro);
+    color: var(--color-oscuro);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   2. MACRO-LAYOUT (CSS GRID - Práctica 2)
+   ========================================================================== */
+.contenedor-principal {
+    display: grid;
+    grid-template-rows: auto 1fr auto; /* 3 filas: header (auto), main/section (1fr), footer (auto) */
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   3. COMPONENTES MICRO-LAYOUT (FLEXBOX)
+   ========================================================================== */
+
+/* Encabezado */
+.encabezado-navegacion {
+    display: flex;
+    flex-direction: column; /* Estado inicial: Móvil vertical */
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 5%;
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+    gap: 1rem;
+}
+
+.encabezado-navegacion h1 {
+    font-size: 1.6rem;
+    color: var(--color-secundario);
+}
+
+.menu-navegacion {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.menu-navegacion a {
+    color: var(--color-blanco);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transicion);
+}
+
+.menu-navegacion a:hover {
+    color: var(--color-secundario);
+}
+
+/* Sección Hero (Producto Estrella) - Estado Inicial Móvil */
+.contenido-hero {
+    padding: 3rem 5%;
+    background-color: var(--color-blanco);
+}
+
+.info-producto {
+    display: flex;
+    flex-direction: column; /* Imagen arriba, texto abajo en celular */
+    gap: 2rem;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.imagen-cafe {
+    width: 100%;
+    max-width: 450px;
+}
+
+.imagen-cafe img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: var(--sombra-suave);
+}
+
+.texto-cafe {
+    display: flex;
+    flex-direction: column; /* Apila título, párrafo y botón horizontalmente centrado */
+    align-items: center; 
+    text-align: center;
+    gap: 1rem;
+}
+
+.etiqueta-destacada {
+    background-color: var(--color-secundario);
+    color: var(--color-primario);
+    padding: 0.3rem 1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    font-size: 0.85rem;
+}
+
+.texto-cafe h2 {
+    font-size: 2.2rem;
+    color: var(--color-primario);
+}
+
+/* Botón Destacado de Acción (CTA) */
+.btn-cta {
+    display: inline-block;
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+    padding: 0.8rem 2rem;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    box-shadow: var(--sombra-suave);
+    transition: var(--transicion);
+}
+
+.btn-cta:hover {
+    background-color: var(--color-secundario);
+    color: var(--color-primario);
+    transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   4. CATÁLOGO DE CAFÉS (CSS GRID - Práctica 1)
+   ========================================================================== */
+.seccion-catalogo {
+    padding: 4rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.titulo-seccion {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--color-primario);
+    margin-bottom: 2.5rem;
+}
+
+/* Catálogo en móvil: 1 columna por defecto */
+.contenedor-tarjetas {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 2rem;
+}
+
+/* Tarjetas UX/UI */
+.tarjeta-producto {
+    background-color: var(--color-blanco);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--sombra-suave);
+    border: 1px solid rgba(74, 44, 17, 0.08); /* Borde sutil */
+    transition: var(--transicion);
+}
+
+.contenedor-img-producto {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+
+.contenedor-img-producto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transicion);
+}
+
+.detalle-producto {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.detalle-producto h4 {
+    font-size: 1.25rem;
+    color: var(--color-oscuro);
+}
+
+/* Contraste óptimo para el precio (UX) */
+.precio {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #2b612b; /* Verde oscuro que destaca con alto contraste */
+}
+
+.btn-carrito {
+    background-color: var(--color-secundario);
+    color: var(--color-primario);
+    border: none;
+    padding: 0.7rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transicion);
+}
+
+/* EFECTOS INTERACTIVOS HOVER (UX - Práctica 1) */
+.tarjeta-producto:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--sombra-hover);
+}
+
+.tarjeta-producto:hover .contenedor-img-producto img {
+    transform: scale(1.05); /* Zoom sutil a la foto del café */
+}
+
+.btn-carrito:hover {
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+}
+
+/* ==========================================================================
+   5. PIE DE PÁGINA
+   ========================================================================== */
+.pie-pagina {
+    background-color: var(--color-oscuro);
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   6. DISEÑO RESPONSIVO (MEDIA QUERIES - Práctica 2)
+   ========================================================================== */
+@media (min-width: 768px) {
+    
+    /* El encabezado pasa a una sola línea (Logo izq / Menú der) */
+    .encabezado-navegacion {
+        flex-direction: row;
+        padding: 1.5rem 8%;
+    }
+
+    /* Producto estrella cambia a Fila (Foto a un lado, texto al otro) */
+    .info-producto {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .imagen-cafe, .texto-cafe {
+        flex: 1;
+    }
+
+    .texto-cafe {
+        align-items: flex-start; /* Alinea los textos a la izquierda en PC */
+        text-align: left;
+        padding-left: 3rem;
+    }
+
+    /* Catálogo cambia automáticamente a 3 columnas paralelas en PC */
+    .contenedor-tarjetas {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
